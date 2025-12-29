@@ -88,7 +88,10 @@ class SkillSeeder extends Seeder
         ];
 
         foreach ($skills as $skillName) {
-            Skill::create(['name' => $skillName]);
+            Skill::create([
+                'name' => $skillName,
+                'slug' => \Illuminate\Support\Str::slug($skillName),
+            ]);
         }
     }
 }

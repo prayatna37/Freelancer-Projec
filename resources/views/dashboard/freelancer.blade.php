@@ -55,16 +55,17 @@
                     </div>
                     <div class="card-body">
                         <div class="list-group">
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('jobs.index') }}" class="list-group-item list-group-item-action">
                                 <i class="bi bi-search"></i> Browse Available Projects
                             </a>
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('freelancer.proposals.index') }}"
+                                class="list-group-item list-group-item-action">
                                 <i class="bi bi-file-earmark-text"></i> Submit Proposals
                             </a>
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('contracts.index') }}" class="list-group-item list-group-item-action">
                                 <i class="bi bi-briefcase"></i> My Active Jobs
                             </a>
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('freelancer.profile.edit') }}" class="list-group-item list-group-item-action">
                                 <i class="bi bi-person-badge"></i> Update Profile
                             </a>
                         </div>

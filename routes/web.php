@@ -7,7 +7,7 @@ use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\ClientProfileController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\Admin\VerificationController;
-use App\Http\Controllers\JobController;
+use App\Http\Controllers\JobTaskController;
 use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\ProposalController;
@@ -61,8 +61,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/profile', [ClientProfileController::class, 'update'])->name('profile.update');
 
         // Job management
-        Route::resource('jobs', JobController::class);
-        Route::post('/jobs/{job}/submit', [JobController::class, 'submitForReview'])->name('jobs.submit');
+        Route::resource('jobs', JobTaskController::class);
+        Route::post('/jobs/{job}/submit', [JobTaskController::class, 'submitForReview'])->name('jobs.submit');
 
         // Proposal management
         Route::get('/jobs/{job}/proposals', [ClientProposalController::class, 'index'])->name('jobs.proposals');

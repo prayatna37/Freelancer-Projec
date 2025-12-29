@@ -33,7 +33,7 @@ class Proposal extends Model
      */
     public function job()
     {
-        return $this->belongsTo(Job::class);
+        return $this->belongsTo(JobTask::class, 'job_id');
     }
 
     /**
@@ -88,7 +88,7 @@ class Proposal extends Model
     }
 
     // Validation
-    public static function canSubmit(User $user, Job $job)
+    public static function canSubmit(User $user, JobTask $job)
     {
         // 1. Job must be OPEN
         if (!$job->isOpen()) {

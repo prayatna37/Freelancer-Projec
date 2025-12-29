@@ -76,9 +76,9 @@ class User extends Authenticatable
     /**
      * Get the jobs for the user (as client)
      */
-    public function jobs()
+    public function jobTasks()
     {
-        return $this->hasMany(Job::class, 'client_id');
+        return $this->hasMany(JobTask::class, 'client_id');
     }
 
     /**

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Job;
+use App\Models\JobTask;
 use Illuminate\Http\Request;
 
 class PublicJobController extends Controller
@@ -12,7 +12,7 @@ class PublicJobController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Job::with('client')
+        $query = JobTask::with('client')
             ->open()
             ->latest('published_at');
 
@@ -32,15 +32,15 @@ class PublicJobController extends Controller
         }
 
         $jobs = $query->paginate(12);
-        $categories = Job::open()->distinct()->pluck('category');
+        $categories = JobTask::open()->distinct()->pluck('category');
 
-        return view('jobs.index', compact('jobs', 'categories'));
+        return view('job_tasks.index', compact('jobs', 'categories'));
     }
 
     /**
      * Display public job details
      */
-    public function show(Job $job)
+    public function show(JobTask $job)
     {
         // Only show OPEN jobs publicly
         if (!$job->isOpen()) {
@@ -48,6 +48,6 @@ class PublicJobController extends Controller
         }
 
         $job->load('client', 'attachments');
-        return view('jobs.show', compact('job'));
+        return view('job_tasks.show', compact('job'));
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Job;
+use App\Models\JobTask;
 use Illuminate\Http\Request;
 
 class JobModerationController extends Controller
@@ -13,41 +13,44 @@ class JobModerationController extends Controller
      */
     public function index()
     {
-        $jobs = Job::with('client')
-            ->where('state', Job::STATE_DRAFT)
+        $jobs = JobTask::with('client')
+            ->where('state', JobTask::STATE_DRAFT)
             ->whereNull('published_at')
             ->latest()
             ->get();
 
-        return view('admin.jobs.moderation', compact('jobs'));
+        return view('admin.job_tasks.moderation', compact('jobs'));
     }
 
     /**
      * Show job for review
      */
-    public function show(Job $job)
+    public function show(JobTask $job)
     {
         $job->load('client', 'attachments');
-        return view('admin.jobs.review', compact('job'));
+        return view('admin.job_tasks.review', compact('job'));
     }
 
     /**
      * Approve job
      */
-    public function approve(Job $job)
+    public function approve(JobTask $job)
     {
-        $job->update(['status' => 'open']);
+        $job->update(['status' => 'open']); // Wait, status or state? JobTask uses state.
 
-        // Notify Client
-        $job->client->notify(new \App\Notifications\JobStatusChanged($job, 'approved'));
+        if ($job->approve()) {
+            // Notify Client
+            $job->client->notify(new \App\Notifications\JobStatusChanged($job, 'approved'));
+            return redirect()->route('admin.jobs.moderation')->with('success', 'Job approved.');
+        }
 
-        return redirect()->route('admin.jobs.moderation')->with('success', 'Job approved.');
+        return back()->with('error', 'Could not approve job.');
     }
 
     /**
      * Reject job with reason
      */
-    public function reject(Request $request, Job $job)
+    public function reject(Request $request, JobTask $job)
     {
         $validated = $request->validate([
             'reason' => 'required|string|max:1000',

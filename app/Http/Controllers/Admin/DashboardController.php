@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Contract;
 use App\Models\Dispute;
-use App\Models\Job;
+use App\Models\JobTask;
 use App\Models\Proposal;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ class DashboardController extends Controller
     public function index()
     {
         // KPI: Job Stats
-        $jobStats = Job::select('state', DB::raw('count(*) as total'))
+        $jobStats = JobTask::select('state', DB::raw('count(*) as total'))
             ->groupBy('state')
             ->pluck('total', 'state')
             ->toArray();
@@ -80,7 +80,7 @@ class DashboardController extends Controller
 
             if ($type === 'jobs') {
                 fputcsv($file, ['ID', 'Title', 'Client', 'Status', 'Created At']);
-                Job::with('client')->chunk(100, function ($jobs) use ($file) {
+                JobTask::with('client')->chunk(100, function ($jobs) use ($file) {
                     foreach ($jobs as $job) {
                         fputcsv($file, [$job->id, $job->title, $job->client->name, $job->state, $job->created_at]);
                     }

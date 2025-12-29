@@ -101,7 +101,7 @@ class ContractController extends Controller
             $contract->freelancer->notify(new \App\Notifications\ContractStarted($contract));
         });
 
-        return redirect()->route('client.jobs.proposals', $proposal->job)->with('success', 'Freelancer hired successfully!');
+        return redirect()->route('client.jobs_task.proposals', $proposal->job)->with('success', 'Freelancer hired successfully!');
     }
 
     /**

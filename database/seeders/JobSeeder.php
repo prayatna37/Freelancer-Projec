@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Job;
+use App\Models\JobTask;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -30,7 +30,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 3000,
                 'budget_max' => 5000,
                 'timeline' => '2 months',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(2),
             ],
             [
@@ -42,7 +42,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 40,
                 'budget_max' => 60,
                 'timeline' => '3 weeks',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(5),
             ],
             [
@@ -54,7 +54,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 100,
                 'budget_max' => 150,
                 'timeline' => '1 week per article',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDay(),
             ],
             [
@@ -66,7 +66,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 5000,
                 'budget_max' => 8000,
                 'timeline' => '3 months',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(3),
             ],
             [
@@ -78,7 +78,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 50,
                 'budget_max' => 80,
                 'timeline' => '1 month',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(4),
             ],
             [
@@ -90,7 +90,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 1500,
                 'budget_max' => 2500,
                 'timeline' => '4 weeks',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(6),
             ],
             [
@@ -102,7 +102,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 300,
                 'budget_max' => 500,
                 'timeline' => '1 week',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subWeek(),
             ],
             [
@@ -114,7 +114,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 25,
                 'budget_max' => 40,
                 'timeline' => '2 months',
-                'state' => Job::STATE_OPEN,
+                'state' => JobTask::STATE_OPEN,
                 'published_at' => now()->subDays(8),
             ],
             // Draft jobs
@@ -127,7 +127,7 @@ class JobSeeder extends Seeder
                 'budget_min' => 10000,
                 'budget_max' => 15000,
                 'timeline' => '4 months',
-                'state' => Job::STATE_DRAFT,
+                'state' => JobTask::STATE_DRAFT,
             ],
             [
                 'title' => 'API Integration Specialist',
@@ -138,12 +138,12 @@ class JobSeeder extends Seeder
                 'budget_min' => 45,
                 'budget_max' => 65,
                 'timeline' => '2 weeks',
-                'state' => Job::STATE_DRAFT,
+                'state' => JobTask::STATE_DRAFT,
             ],
         ];
 
         foreach ($jobs as $jobData) {
-            Job::create(array_merge(['client_id' => $client->id], $jobData));
+            JobTask::create(array_merge(['client_id' => $client->id], $jobData));
         }
 
         $this->command->info('Jobs seeded successfully!');

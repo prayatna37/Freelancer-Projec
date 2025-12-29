@@ -55,13 +55,13 @@
                     </div>
                     <div class="card-body">
                         <div class="list-group">
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('client.jobs.create') }}" class="list-group-item list-group-item-action">
                                 <i class="bi bi-plus-circle"></i> Post a New Project
                             </a>
                             <a href="#" class="list-group-item list-group-item-action">
                                 <i class="bi bi-search"></i> Browse Freelancers
                             </a>
-                            <a href="#" class="list-group-item list-group-item-action">
+                            <a href="{{ route('client.jobs.index') }}" class="list-group-item list-group-item-action">
                                 <i class="bi bi-folder"></i> View My Projects
                             </a>
                             <a href="#" class="list-group-item list-group-item-action">

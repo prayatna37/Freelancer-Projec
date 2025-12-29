@@ -78,9 +78,10 @@
                                 <div class="alert alert-warning">
                                     <i class="bi bi-person-exclamation"></i> Please complete your profile before submitting proposals.
                                     <ul class="mb-0 mt-2">
-                                        @if(!auth()->user()->freelancerProfile->bio) <li>Add a Bio</li> @endif
-                                        @if(!auth()->user()->freelancerProfile->hourly_rate) <li>Set your Hourly Rate</li> @endif
-                                        @if(auth()->user()->freelancerProfile->skills->count() == 0) <li>Add at least one Skill</li> @endif
+                                        @php $profile = auth()->user()->freelancerProfile; @endphp
+                                        @if(!$profile || !$profile->bio) <li>Add a Bio</li> @endif
+                                        @if(!$profile || !$profile->hourly_rate) <li>Set your Hourly Rate</li> @endif
+                                        @if(!$profile || $profile->skills->count() == 0) <li>Add at least one Skill</li> @endif
                                     </ul>
                                     <a href="{{ route('freelancer.profile.edit') }}" class="btn btn-primary mt-3">Complete Profile</a>
                                 </div>

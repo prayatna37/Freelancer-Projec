@@ -130,4 +130,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/contracts/{contract}/dispute/create', [\App\Http\Controllers\DisputeController::class, 'create'])->name('disputes.create');
     Route::post('/contracts/{contract}/dispute', [\App\Http\Controllers\DisputeController::class, 'store'])->name('disputes.store');
     Route::get('/disputes/{dispute}', [\App\Http\Controllers\DisputeController::class, 'show'])->name('disputes.show');
+    // Inbox / Chat
+    Route::get('/inbox', [ChatController::class, 'index'])->name('inbox.index');
+    Route::get('/inbox/{thread}', [ChatController::class, 'show'])->name('inbox.show');
+    Route::post('/inbox/{thread}/messages', [ChatController::class, 'store'])->name('inbox.messages.store');
+    Route::get('/inbox/create/{job}/{freelancer}', [ChatController::class, 'create'])->name('inbox.create');
 });

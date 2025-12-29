@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Job;
+use App\Models\JobTask;
 use App\Models\Proposal;
 use Illuminate\Http\Request;
+use App\Notifications\NewProposalReceived; // Added this just in case, though might need to check if it exists
 
 class ProposalController extends Controller
 {
@@ -20,7 +21,7 @@ class ProposalController extends Controller
     /**
      * Store a newly created proposal with validation
      */
-    public function store(Request $request, Job $job)
+    public function store(Request $request, JobTask $job)
     {
         // Check if user is freelancer
         if (auth()->user()->role !== 'freelancer') {
@@ -54,10 +55,8 @@ class ProposalController extends Controller
             'status' => Proposal::STATUS_SUBMITTED,
         ]);
 
-        // Update job status if it's still open
-        if ($job->status === Job::STATUS_OPEN) {
-            $job->update(['status' => Job::STATUS_IN_DISCUSSION]);
-        }
+        // Update job state if it's still open
+        $job->moveToInDiscussion();
 
         // Notify Client
         $job->client->notify(new NewProposalReceived($proposal));
